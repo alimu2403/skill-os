@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { daysToTop10, daysToTop1 } from '@/lib/gamification'
+import { EXPERTISE_DISCLAIMER_SHORT } from '@/lib/disclaimers'
 
 const GOALS = [
   { value: 'income', label: 'Increase my income', icon: '◎', desc: 'Get to $10K/mo and beyond' },
@@ -299,6 +300,12 @@ export default function WelcomePage() {
                       <p className="text-xs mt-1" style={{ color: '#6B6560' }}>days to Top 1%</p>
                     </div>
                   </div>
+                  <p style={{
+                    fontFamily: 'DM Sans, sans-serif', fontSize: 10, color: '#A8A39D',
+                    lineHeight: 1.5, marginTop: 12, textAlign: 'center',
+                  }}>
+                    {EXPERTISE_DISCLAIMER_SHORT}
+                  </p>
                 </div>
 
                 <button

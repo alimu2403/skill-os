@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "streak-reminders": "ts-node --project tsconfig.json scripts/send-streak-reminders.ts",
+    "add-fallback-questions": "ts-node --project tsconfig.json scripts/add-fallback-questions.ts",
+    "add-boss-battles": "ts-node --project tsconfig.json scripts/add-boss-battles.ts",
+    "reseed": "ts-node --project tsconfig.json scripts/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",

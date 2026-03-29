@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import {
@@ -23,6 +24,58 @@ interface Props {
   dimensionScores: Record<string, number>
   totalHours: number
   totalSessions: number
+  skillId?: string
+}
+
+function LeaderboardPanel({ skillId }: { skillId: string }) {
+  const [data, setData] = useState<{
+    entries: Array<{ rank: number; totalHours: number; streakDays: number; isYou: boolean }>
+    myRank: number | null
+    total: number
+  } | null>(null)
+
+  useEffect(() => {
+    fetch(`/api/leaderboard?skillId=${skillId}`)
+      .then(r => r.json())
+      .then(setData)
+      .catch(() => {})
+  }, [skillId])
+
+  if (!data || data.entries.length < 2) return null
+
+  const displayEntries = data.entries.slice(0, 5)
+
+  return (
+    <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E4E0D8', borderRadius: 20, padding: '24px', marginBottom: 20 }}>
+      <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#A8A39D', marginBottom: 4 }}>Cohort</div>
+      <div style={{ fontFamily: 'Playfair Display, serif', fontSize: 18, color: '#141210', marginBottom: 20 }}>
+        Where you stand · {data.total} learners
+      </div>
+      {displayEntries.map(e => (
+        <div key={e.rank} style={{
+          display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0',
+          borderBottom: '1px solid #F0EDE8',
+          backgroundColor: e.isYou ? 'rgba(201,168,76,0.06)' : 'transparent',
+          borderRadius: e.isYou ? 8 : 0, paddingLeft: e.isYou ? 8 : 0,
+        }}>
+          <span style={{ fontFamily: 'Playfair Display, serif', fontSize: 15, fontWeight: 700, color: e.rank <= 3 ? '#C9A84C' : '#A8A39D', minWidth: 24 }}>
+            #{e.rank}
+          </span>
+          <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 13, color: '#141210', flex: 1, fontWeight: e.isYou ? 600 : 400 }}>
+            {e.isYou ? 'You' : `Learner ${e.rank}`}
+          </span>
+          <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 12, color: '#6B6560' }}>
+            {e.totalHours}h
+          </span>
+        </div>
+      ))}
+      {data.myRank && data.myRank > 5 && (
+        <div style={{ paddingTop: 12, fontSize: 12, color: '#A8A39D', fontFamily: 'DM Sans, sans-serif' }}>
+          Your position: #{data.myRank} of {data.total}
+        </div>
+      )}
+    </div>
+  )
 }
 
 function DimensionRing({ score }: { score: number }) {
@@ -45,7 +98,7 @@ function DimensionRing({ score }: { score: number }) {
   )
 }
 
-export default function AnalyticsClient({ weeklyData, scoreTrend, dimensionScores, totalHours, totalSessions }: Props) {
+export default function AnalyticsClient({ weeklyData, scoreTrend, dimensionScores, totalHours, totalSessions, skillId }: Props) {
   const router = useRouter()
 
   return (
@@ -164,6 +217,8 @@ export default function AnalyticsClient({ weeklyData, scoreTrend, dimensionScore
             </>
           )}
         </div>
+
+        {skillId && <LeaderboardPanel skillId={skillId} />}
 
       </div>
 

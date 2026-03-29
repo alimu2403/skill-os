@@ -83,7 +83,12 @@ Return ONLY a valid JSON array. No markdown, no code fences, no extra text:
   }
 
   if (!questions?.length) {
-    questions = buildFallbackQuestions(mission.title, mission.core_concept, mission.description, skillName)
+    // Problem #10: use DB-stored fallback questions if available
+    if (mission.fallback_questions?.length) {
+      questions = mission.fallback_questions
+    } else {
+      questions = buildFallbackQuestions(mission.title, mission.core_concept, mission.description, skillName)
+    }
   }
 
   return NextResponse.json({ questions })

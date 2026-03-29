@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
+import { EXPERTISE_DISCLAIMER_SHORT } from '@/lib/disclaimers'
 
 const RANK_FEATURES: Record<string, string[]> = {
   'Apprentice': ['Access to Intermediate missions', 'Weekly performance report', 'Streak protection (1 miss forgiven)'],
@@ -167,6 +168,11 @@ function CompleteContent() {
             </div>
           ))}
         </motion.div>
+
+        {/* Disclaimer */}
+        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: 10, color: '#A8A39D', lineHeight: 1.5, marginBottom: 16, textAlign: 'center' }}>
+          {EXPERTISE_DISCLAIMER_SHORT}
+        </p>
 
         {/* CTAs */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

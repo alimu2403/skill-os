@@ -6,6 +6,7 @@ import Link from 'next/link'
 import type { Profile, Skill, UserSkillProgress, Mission, Pillar } from '@/types/database'
 import type { Rank } from '@/lib/gamification'
 import BottomNav from '@/components/shared/BottomNav'
+import { EXPERTISE_DISCLAIMER_SHORT } from '@/lib/disclaimers'
 
 interface WeekDay {
   day: string
@@ -271,6 +272,9 @@ export default function DashboardClient({
             }}>
               Next rank in {hoursToNext.toFixed(1)}h
             </span>
+            <p style={{ fontSize: '10px', color: '#A8A39D', lineHeight: 1.4, marginTop: '8px' }}>
+              {EXPERTISE_DISCLAIMER_SHORT}
+            </p>
           </motion.div>
 
           {/* Col 3 — This Week */}

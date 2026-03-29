@@ -97,33 +97,33 @@ function buildStaticSegments(mission: { title: string; description: string; core
   const base: LearningSegment[] = [
     {
       title: 'The Foundation',
-      subtitle: `What ${mission.title} is and why it matters`,
+      subtitle: `What ${mission.title} is and why it matters in ${skillName}`,
       paragraphs: [
-        `${mission.core_concept} This is the central idea behind ${mission.title}, and understanding it changes how you see decisions in ${skillName}. Most people operate without this clarity, which is why they make avoidable mistakes.`,
-        `${mission.description} When professionals encounter this situation, the ones who succeed are those who can identify what they are actually dealing with before they act. The ability to name the concept precisely is half the battle.`,
-        `The reason this matters is not abstract — it directly affects outcomes. Without this foundation, you will misread situations and apply the wrong tools. With it, you gain a reliable mental framework you can deploy under pressure.`,
+        `${mission.core_concept} This is the central principle behind ${mission.title}. In ${skillName}, this idea separates practitioners who produce reliable results from those who rely on intuition and luck. Understanding it precisely — not just approximately — is the prerequisite for everything else in this mission.`,
+        `${mission.description} When practitioners encounter this situation, the ones who succeed are those who can identify what they are actually dealing with before they act. The ability to name the concept precisely — in ${skillName} terms — is half the battle.`,
+        `The reason this matters is not abstract — it directly affects outcomes in ${skillName}. Without this foundation, you will misread situations and apply the wrong tools. With it, you gain a reliable mental framework you can deploy under pressure.`,
       ],
-      keyInsight: `${mission.core_concept.split('.')[0]} — remember this as your anchor when situations become ambiguous.`,
+      keyInsight: `${mission.core_concept.split('.')[0]} — remember this as your anchor when ${skillName} situations become ambiguous.`,
     },
     {
       title: 'How It Works',
-      subtitle: 'The step-by-step mechanics a professional follows',
+      subtitle: `The step-by-step mechanics a ${skillName} professional follows`,
       paragraphs: [
-        `When applying this in practice, the first thing an expert does is establish context. They ask: what information do I have, what am I trying to decide, and what is the cost of being wrong? This framing prevents rushing to an answer before the question is understood.`,
-        `The next step is systematic analysis. Rather than guessing, professionals work through a structured process — gathering evidence, testing assumptions, and checking their reasoning against the actual constraints of the situation. This is what separates reliable performance from luck.`,
-        `Finally, they communicate findings in terms of impact. The output is not a set of calculations — it is a decision recommendation. ${mission.output_requirement} This is the standard of output expected at the professional level.`,
+        `When applying ${mission.title} in practice, the first thing an expert does is establish context specific to ${skillName}. They ask: what information do I have, what am I trying to decide, and what is the cost of being wrong in this domain? This framing prevents rushing to an answer before the question is understood.`,
+        `The next step is systematic analysis grounded in ${skillName} principles. Rather than guessing, professionals work through a structured process — gathering evidence, testing assumptions against the constraints of the situation, and checking their reasoning against known patterns. This is what separates reliable ${skillName} performance from luck.`,
+        `Finally, they communicate findings in terms of impact. The output is not a set of observations — it is a decision recommendation. ${mission.output_requirement} This is the standard of output expected at the professional level in ${skillName}.`,
       ],
-      keyInsight: `Structure your thinking before you start: context first, analysis second, recommendation third.`,
+      keyInsight: `In ${skillName}, structure your thinking before you start: context first, analysis second, recommendation third.`,
     },
     {
       title: 'Real Application',
-      subtitle: 'A concrete example with professional-level detail',
+      subtitle: `A concrete ${skillName} example with professional-level detail`,
       paragraphs: [
-        `Imagine a company evaluating whether to launch a new product. The team has revenue projections, cost estimates, and a target market. The first question is not "will it make money?" — it is "what assumptions does this success depend on, and how confident are we in each one?"`,
-        `A professional walks through each assumption systematically. For ${mission.title}, this means applying the core concept — ${mission.core_concept} — to the specific numbers in front of them. They are not just running a model; they are stress-testing a story about the future.`,
-        `The output: a clear recommendation with confidence levels attached. Not "this will work" but "this works if X, Y, and Z hold — here is how likely each is and what we do if they don't." That is what real decision-making looks like.`,
+        `Consider a practitioner applying ${mission.title} in a real ${skillName} context. The first question is not "what is the answer?" — it is "what does ${mission.core_concept.split('.')[0].toLowerCase()} require me to understand about this situation before I act?" Most beginners skip this question entirely.`,
+        `A professional works through ${mission.title} systematically. They apply the core concept directly to the specifics in front of them: ${mission.core_concept} This means the output is grounded in the actual situation, not a generic template.`,
+        `The deliverable: ${mission.output_requirement} Not a rough draft, but a complete piece of work that could survive scrutiny from a senior ${skillName} practitioner. That is the standard this mission targets.`,
       ],
-      keyInsight: `Always attach confidence levels to your conclusions — it signals intellectual honesty and makes your analysis far more useful.`,
+      keyInsight: `Ground every ${skillName} analysis in the actual situation — never substitute a generic template for real thinking.`,
     },
     {
       title: 'Expert Insight',
